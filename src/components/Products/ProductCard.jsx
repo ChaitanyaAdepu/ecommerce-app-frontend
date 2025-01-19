@@ -1,6 +1,6 @@
 import React from 'react'
 import './ProductCard.css'
-import iphone from '../../assets/iphone-14-pro.webp'
+import noimage from '../../assets/no_image.png'
 import star from '../../assets/white-star.png'
 import basket from '../../assets/basket.png'
 import { Link, NavLink, Outlet } from 'react-router-dom'
@@ -11,11 +11,11 @@ const ProductCard = ({id, image, price, title, rating, ratingCounts, stock}) => 
   // const productOnClick = () => {
   //   return <SingleProductPage to="/products/1" />
   // }
-  console.log(id, image, price, title, rating, ratingCounts, stock)
+  // console.log(id, image, price, title, rating, ratingCounts, stock)
   return (
     <article className='product_card'>
     <div className='product_image'>
-       <NavLink to={`/products/${id}`}><img src={iphone} alt="product image"/> </NavLink>
+       <NavLink to={`/products/${id}`}><img src={image && image[0] ? image : noimage} alt="product image"/> </NavLink>
 
        {/* <a href="products/1"><img src={iphone} alt="product image"/> </a> */}
     </div>

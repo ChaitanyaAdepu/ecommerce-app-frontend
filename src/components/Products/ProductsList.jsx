@@ -57,7 +57,7 @@ const ProductsList = () => {
             {
                 data?.products &&
                 data.products.map(product => <ProductCard key={product.productId} id={product.productId}
-                    image="" price={product.price} title={product.productName} rating="5.0" ratingCounts="120" stock={product.quantity}/>)
+                    image={product.imageURL} price={product.price} title={product.productName} rating={product.rating} ratingCounts="120" stock={product.quantity}/>)
             }
 
         </div>
