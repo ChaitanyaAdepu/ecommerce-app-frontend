@@ -9,17 +9,38 @@ import Popup from 'reactjs-popup'
 import './AddProducts.css'
 import { TiTick } from 'react-icons/ti'
 import { RxCrossCircled } from 'react-icons/rx'
+import useData from '../../../hooks/useData'
+import PostData from '../../../hooks/PostData'
 
 const AddProducts = () => {
 
-    const onSubmit = (formData) => {
-        console.log(formData);        
-        // formData.preventDefault()
-        setAddProductMsg("Added Product Successfully.")
-        setShowPopup(true)
-    };
+   
   const [addProductsMsg, setAddProductMsg] = useState("")  
   const [showPopup, setShowPopup] = useState(false);
+
+  const [formData, setFormData] = useState();
+  const { postData, response, error, isLoading } = PostData();
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+const onSubmit = async (data) => {
+    // e.preventDefault();
+    console.log(data)
+    
+    try {
+      const response = await postData("/products/add", data); // Adjust the endpoint as needed
+      console.log(response);
+      
+      setAddProductMsg("Added Product " + response + " Successfully.")
+    } catch (err) {
+      console.error("Error submitting data:", err);
+      setAddProductMsg(err.message)
+    }
+    setShowPopup(true)
+
+  };
 
     const schema = z.object({
         name: z.string().min(1, "Title is required"),
@@ -93,8 +114,8 @@ const AddProducts = () => {
                 <select id='category' className='products_sorting'
                 {...register('category')}
                 >
-                    <option value='Electronics'>
-                        Electronics
+                    <option value='MOBILE'>
+                        MOBILE
                     </option>
                     <option value='Books'>
                         Books
@@ -112,11 +133,13 @@ const AddProducts = () => {
     </section>
 
        <div>
-       {showPopup && (
+       { (
     <Popup open={showPopup} position="center">
             <p>{addProductsMsg}</p>
-            <TiTick className='popup_success'/>
-            <RxCrossCircled  className='popup_failed'/>
+            <div className={response == null ? '<TiTick className=\'popup_success\'/>' : '<RxCrossCircled  className=\'popup_failed\'/></Popup>'}>
+            </div>
+            
+            {/* <RxCrossCircled  className='popup_failed'/> */}
 
             <button className="close-popup-btn" onClick={() => setShowPopup(false)}>Close</button>
     </Popup>
