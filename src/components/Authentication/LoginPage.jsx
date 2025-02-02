@@ -4,6 +4,8 @@ import {z} from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import './LoginPage.css'
+import { NavLink, useNavigate } from 'react-router-dom';
+import SignupPage from './SignupPage';
 
 const LoginPage = () => {
 
@@ -13,6 +15,11 @@ const LoginPage = () => {
     email: z.string().email().min(3),
     password: z.string().min(6)
   })
+  let navigate = useNavigate(); 
+  const routeChange = () =>{ 
+    let path = `/signup`; 
+    navigate(path);
+  }
   
   const {register, handleSubmit, formState:{errors}} = useForm({resolver: zodResolver(schema)})
 
@@ -39,7 +46,17 @@ const LoginPage = () => {
 
             </div>
             <button type='submit' className='search_button form_submit'>Submit</button>
+
+            <div className='form_signup'>
+              <label className='form_inputs label'>New User?</label>
+              <button type='button' className='search_button form_submit'
+              onClick={routeChange} >
+              SignUp 
+            </button>
+
+            </div>
         </div>
+
       </form>
     </section>
   )

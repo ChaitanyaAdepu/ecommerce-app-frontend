@@ -8,6 +8,7 @@ import NotFound from './NotFound.jsx'
 import SingleProductPage from '../SingleProduct/SingleProductPage.jsx';
 import LoginPage from '../Authentication/LoginPage.jsx';
 import SignupPage from '../Authentication/SignupPage.jsx'
+import AddProducts from '../Admin/ManageProducts/AddProducts.jsx';
 
 const AllRouting = () => {
   return (
@@ -25,6 +26,7 @@ const AllRouting = () => {
       <Route path="/myorders" element={<MyOrders />}/>
       <Route path="/login" element={<LoginPage />}/> 
       <Route path="/signup" element={<SignupPage />}/>
+      <Route path="/products/add" element={<AddProducts />}/>
       <Route path="*" element={<NotFound />}/>
     </Routes>
   )

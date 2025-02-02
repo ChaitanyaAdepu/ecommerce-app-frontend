@@ -38,7 +38,7 @@ const SingleProductPage = () => {
                 {product.products[0].description}
             </p>
             <p className='single_product_price'>
-                ${product.products[0].price ? product.products[0].price.toFixed(2) : 0}
+                ${product.products[0].price ? product.products[0].prictoFixed(2) : 0}
             </p>
 
             <h2 className="quantity_title">Quantity: </h2>
