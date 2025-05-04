@@ -6,11 +6,13 @@ import { useState } from 'react';
 import apiClient from '../../utils/api-client';
 import useData from '../../hooks/useData';
 import ProductSkeleton from './ProductSkeleton';
+import Pagination from '../Common/Pagination';
 
 const ProductsList = () => {
 
     const [search, setSearch] = useSearchParams();
     const category = search.get("category")
+    const page = search.get("page")
 
 //   const [products, setProducts] = useState([])  
 //   const [error, setError] = useState("")
@@ -21,11 +23,17 @@ const ProductsList = () => {
 //   }, [] )
   const {data, error, isLoading} = useData("/products", {
     params: {
-        category
+        category,
+        page
     }
-  }, [category])
+  }, [category, page])
    
   const skeletons = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+  const handlePageChange = (page) => {
+    const currentParams = Object.fromEntries([...search])
+    setSearch({...currentParams, page : page})
+  }
   
   return (
     <section className='products_list_section'>
@@ -53,14 +61,16 @@ const ProductsList = () => {
         <div className="products_list">
             {/* <ProductCard /> */}
             {error && <em className='form_error'>{error}</em>}
-            {isLoading && skeletons.map( (n) => <ProductSkeleton key={n}/>)}
-            {
+            {isLoading ? skeletons.map( (n) => <ProductSkeleton key={n}/>)
+            :
                 data?.products &&
                 data.products.map(product => <ProductCard key={product.productId} id={product.productId}
                     image={product.imageURL} price={product.price} title={product.productName} rating={product.rating} ratingCounts="120" stock={product.quantity}/>)
             }
 
         </div>
+        {data && <Pagination totalPosts={data.totalProducts} postsPerPage={8} onClick={handlePageChange}
+        currentPage={page}/>}
       </section>
   )
 }
