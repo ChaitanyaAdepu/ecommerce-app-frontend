@@ -20,6 +20,11 @@ const LoginPage = () => {
     let path = `/signup`; 
     navigate(path);
   }
+
+  const googleSignIn = () =>{ 
+    let path = `http://localhost:8080/oauth2/authorization/google`; 
+    window.open(path,'_blank');
+  }
   
   const {register, handleSubmit, formState:{errors}} = useForm({resolver: zodResolver(schema)})
 
@@ -53,6 +58,15 @@ const LoginPage = () => {
               onClick={routeChange} >
               SignUp 
             </button>
+
+            <br></br>
+
+            <button type='button' className='search_button form_submit'
+              onClick={googleSignIn} >
+              SignIn with Google
+            </button>
+
+           
 
             </div>
         </div>
