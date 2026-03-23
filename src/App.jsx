@@ -1,23 +1,36 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Navbar from './components/NavBar/Navbar'
-import Home from './components/Home/Home'
-import ProductsPage from './components/Products/ProductsPage'
-import SingleProductPage from './components/SingleProduct/SingleProductPage'
-import CartPage from './components/Cart/CartPage'
-import MyOrders from './components/Orders/MyOrders'
 import AllRouting from './components/Common/AllRouting'
+import { jwtDecode } from 'jwt-decode'
+import AuthContext from './context/AuthContext'
+import { getUser } from './services/userServices'
 
 
 const App = () => {
+
+  // Use a function to initialize state synchronously
+  const [user, setUser] = useState(() => {
+    const jwt = getUser()
+    if (!jwt) return null;
+    try {
+      const jwtUser = jwtDecode(jwt);
+      if (Date.now() > jwtUser.exp * 1000) {
+        localStorage.removeItem("token");
+        return null;
+      }
+      return jwtUser;
+    } catch {
+      return null;
+    }
+  });
+
   return (
     <div>
-     <Navbar />
-     {/* <Home /> */}
-     {/* <ProductsPage /> */}
-     {/* <SingleProductPage /> */}
-     {/* <CartPage /> */}
-     {/* <MyOrders /> */}
-     <AllRouting />
+      <AuthContext.Provider value={{user, setUser}}>
+        <Navbar />
+        <AllRouting />
+      </AuthContext.Provider>
+     
     </div>
   )
 }

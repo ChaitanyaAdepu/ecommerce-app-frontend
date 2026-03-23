@@ -3,7 +3,6 @@ import './ProductsList.css'
 import ProductCard from './ProductCard'
 import { Outlet, useSearchParams } from 'react-router-dom'
 import { useState } from 'react';
-import apiClient from '../../utils/api-client';
 import useData from '../../hooks/useData';
 import ProductSkeleton from './ProductSkeleton';
 import Pagination from '../Common/Pagination';

@@ -2,20 +2,33 @@ import React, { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import {z} from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-
+import {login} from '../../services/userServices'
 import './LoginPage.css'
 import { NavLink, useNavigate } from 'react-router-dom';
 import SignupPage from './SignupPage';
 
 const LoginPage = () => {
+  let navigate = useNavigate(); 
+  const [formError, setFormError] = useState("")
 
-  const onSubmit = (formData) => console.log(formData);
+  const onSubmit = async (formData) => {
+    try {
+      await login(formData)
+      navigate("/home")
+    } catch (err) {
+      console.error("Login failed:", err);
+      if (err.response && err.response.status === 400) {
+          setFormError(err.response.data.message)
+      } else {
+          setFormError("An unexpected error occurred.");
+      }
+    }
+  };
 
   const schema = z.object ({
     email: z.string().email().min(3),
     password: z.string().min(6)
   })
-  let navigate = useNavigate(); 
   const routeChange = () =>{ 
     let path = `/signup`; 
     navigate(path);
@@ -51,7 +64,7 @@ const LoginPage = () => {
 
             </div>
             <button type='submit' className='search_button form_submit'>Submit</button>
-
+            {formError && <em>{formError}</em>}
             <div className='form_signup'>
               <label className='form_inputs label'>New User?</label>
               <button type='button' className='search_button form_submit'

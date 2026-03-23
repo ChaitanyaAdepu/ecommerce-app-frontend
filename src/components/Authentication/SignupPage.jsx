@@ -4,10 +4,25 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
+import {signup} from '../../services/userServices'
+import { useNavigate } from "react-router-dom";
 
 const SignupPage = () => {
     const [profilePic, setProfilePic] = useState(null)
-    const onSubmit = (formData) => console.log(formData);
+    const [formError, setFormError] = useState("")
+    let navigate = useNavigate()
+    const onSubmit = async (formData) => {
+        try {
+            await signup(formData)
+            navigate("/home")
+        } catch(err) {
+            if (err.response && err.response.status === 400) {
+                setFormError(err.response.data.message)
+            } else {
+          setFormError("An unexpected error occurred.");
+         }
+        }
+    }
     
     const schema = z.object ({
         name: z.string().min(3, "Name should be atleast 3 characters."),
@@ -103,6 +118,7 @@ const SignupPage = () => {
                         {errors.address && (<em className="form_error">{errors.address.message}</em>)}
                     </div>
                 </div>
+            {formError && <em>{formError}</em>}
 
                 <button className='search_button form_submit' type='submit'>
                     Submit

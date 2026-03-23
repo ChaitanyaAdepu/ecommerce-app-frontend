@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import apiClient from '../utils/api-client'
+import apiClient from '../utils/apiClient'
 
 const useData = (endpoint, customConfig, deps) => {
     const [data, setData] = useState(null)

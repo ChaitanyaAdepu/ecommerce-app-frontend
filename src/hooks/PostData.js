@@ -1,5 +1,5 @@
 import { useState } from "react";
-import apiClient from "../utils/api-client"; // Assuming Axios is configured here
+import apiClient from "../utils/apiClient"; // Assuming Axios is configured here
 
 const PostData = () => {
   const [response, setResponse] = useState(null);
